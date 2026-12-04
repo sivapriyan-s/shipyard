@@ -8,6 +8,7 @@ product.
 
 - Live site: https://sivapriyan-s.github.io/shipyard/
 - Lighthouse Performance (mobile): 97/100 (Lighthouse 13.7, deployed build, December 4, 2026).
+- [Lighthouse mobile report screenshot](./docs/lighthouse-mobile.png)
 
 ## Getting started
 
