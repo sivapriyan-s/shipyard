@@ -56,8 +56,7 @@ export default async function ProductPage({
             fill
             sizes="(max-width: 700px) 100vw, 55vw"
             className="detail-img"
-            loading="eager"
-            fetchPriority="high"
+            preload
           />
         </div>
         <div className="detail-body">

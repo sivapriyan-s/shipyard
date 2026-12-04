@@ -4,6 +4,11 @@ A small product-catalog storefront built with Next.js and TypeScript. Browse a
 responsive product grid, then open a statically generated detail page for any
 product.
 
+## Deployment and performance
+
+- GitHub Pages URL (after the workflow deploys): https://sivapriyan-s.github.io/shipyard/
+- Lighthouse Performance (mobile): Pending measurement of the deployed build.
+
 ## Getting started
 
 Install dependencies and start the development server:
@@ -23,8 +28,10 @@ Open [http://localhost:3000](http://localhost:3000) to view the catalog.
 - `app/products/[id]/page.tsx` renders product details and pre-builds each
   product route.
 - `app/not-found.tsx` provides the friendly not-found page.
+- `app/loading.tsx` and `app/error.tsx` provide route loading and error states.
 
 Run `npm run lint` and `npm run build` to validate the application.
+The GitHub Pages deployment runs from `.github/workflows/deploy.yml`.
 
 ## Product image credits
 
