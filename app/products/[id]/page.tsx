@@ -1,9 +1,33 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import DeferredReviews from "./DeferredReviews";
 import { getProduct, products } from "../../data/products";
 
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product not found | ShipYard",
+      description: "This product could not be found in the ShipYard catalog.",
+    };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
 }
 
 export default async function ProductPage({
@@ -25,10 +49,15 @@ export default async function ProductPage({
       </Link>
 
       <article className="detail">
-        <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji" aria-hidden="true">
-            {product.emoji}
-          </span>
+        <div className="detail-art">
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            sizes="(max-width: 700px) 100vw, 55vw"
+            className="detail-img"
+            preload
+          />
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>
@@ -45,6 +74,8 @@ export default async function ProductPage({
           </ul>
         </div>
       </article>
+
+      <DeferredReviews productName={product.name} />
     </main>
   );
 }
