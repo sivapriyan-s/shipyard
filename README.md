@@ -6,8 +6,8 @@ product.
 
 ## Deployment and performance
 
-- GitHub Pages URL (after the workflow deploys): https://sivapriyan-s.github.io/shipyard/
-- Lighthouse Performance (mobile): Pending measurement of the deployed build.
+- Live site: https://sivapriyan-s.github.io/shipyard/
+- Lighthouse Performance (mobile): 98/100 (Lighthouse 13.7, deployed build, December 4, 2026).
 
 ## Getting started
 
